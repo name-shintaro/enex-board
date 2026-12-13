@@ -23,6 +23,7 @@ iframe{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);width
 const KEY = 'enex-board-state';
 const GAS = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
 addEventListener('message', e => {
+  if (location.hash === '#debug') { const l = JSON.parse(sessionStorage.getItem('dbg') || '[]'); l.push([e.origin, JSON.stringify(e.data).slice(0, 150)]); sessionStorage.setItem('dbg', JSON.stringify(l)); }
   if (!GAS.test(e.origin) || !e.data || !e.data.enex) return;
   if (e.data.enex === 'save') localStorage.setItem(KEY, JSON.stringify(e.data.data || {}));
   if (e.data.enex === 'get') {
