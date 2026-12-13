@@ -18,6 +18,19 @@ iframe{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);width
 </style>
 </head>
 <body>
+<script>
+// ボードのログイン状態をこのページに保存して、次に開いたときボードへ返す
+const KEY = 'enex-board-state';
+const GAS = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+addEventListener('message', e => {
+  if (!GAS.test(e.origin) || !e.data || !e.data.enex) return;
+  if (e.data.enex === 'save') localStorage.setItem(KEY, JSON.stringify(e.data.data || {}));
+  if (e.data.enex === 'get') {
+    let d = {}; try { d = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) {}
+    e.source.postMessage({ enex: 'data', data: d }, e.origin);
+  }
+});
+</script>
 <!-- 連盟作戦ボード（Google Apps Script）をそのまま中に表示する入口ページ -->
 <iframe credentialless src="https://script.google.com/macros/s/AKfycbxjPzeKkGiZ5ayE2icGSAswHraMcin1atmbtlaDE_TqkinROAnGCfMW5g4L7JmFilLD-g/exec" allow="clipboard-write; clipboard-read; fullscreen" title="ENex 連盟作戦ボード"></iframe>
 </body>
